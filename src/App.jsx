@@ -11,7 +11,8 @@
 // import Login from "./components/Login";
 // import ProductDetails from "./components/ProductDetails";
 
-import { useEffect, useState } from "react";
+import { Suspense, useEffect, useState } from "react";
+import InfiniteScrolling2 from "./InfiniteScrolling2";
 
 
 
@@ -368,37 +369,77 @@ import { useEffect, useState } from "react";
 
 // export default App;
 
-import InfiniteScrolling from "./InfiniteScrolling";
-const App = ()=>{
-  const[name,setname]=useState("");
-  const [getbyname,setgetbyname]=useState([]);
-  const [debouncename,setdebouncename]=useState("");
-  useEffect(()=>{
-    let timer=setTimeout(()=>{
-      setdebouncename(name);
-    },500)
-    return ()=>clearTimeout(timer);
-  },[name])
-  useEffect(()=>{
-    if(debouncename){
-    fetch(`https://dummyjson.com/users/search?q=${debouncename}`)
-    .then(res=> res.json())
-    .then((data)=>{
-      console.log(data);
-      setgetbyname(data.users);
-    })}
-  },[debouncename]); 
-  return (
-    <>
-    <h1> All users </h1>
-    <input type="text" placeholder="search name" value={name} onChange={(e)=>setname(e.target.value)}></input>
-    <ol>
-      {getbyname.map((user)=>{
-        return(<li key={user.id}>{user.firstName} {user.lastName}</li>)
-      })}
-    </ol>
-    <InfiniteScrolling/>
-    </>
-  )
+// import InfiniteScrolling from "./InfiniteScrolling";
+// const App = ()=>{
+//   const[name,setname]=useState("");
+//   const [getbyname,setgetbyname]=useState([]);
+//   const [debouncename,setdebouncename]=useState("");
+//   useEffect(()=>{
+//     let timer=setTimeout(()=>{
+//       setdebouncename(name);
+//     },500)
+//     return ()=>clearTimeout(timer);
+//   },[name])
+//   useEffect(()=>{
+//     if(debouncename){
+//     fetch(`https://dummyjson.com/users/search?q=${debouncename}`)
+//     .then(res=> res.json())
+//     .then((data)=>{
+//       console.log(data);
+//       setgetbyname(data.users);
+//     })}
+//   },[debouncename]); 
+//   return (
+//     <>
+//     <h1> All users </h1>
+//     <input type="text" placeholder="search name" value={name} onChange={(e)=>setname(e.target.value)}></input>
+//     <ol>
+//       {getbyname.map((user)=>{
+//         return(<li key={user.id}>{user.firstName} {user.lastName}</li>)
+//       })}
+//     </ol>
+//     <InfiniteScrolling/>
+//     </>
+//   )
+// }
+// export default App;
+// import { lazy } from "react";
+// const Home=lazy(()=>import("./Application/Home"));
+// const Cart=lazy(()=>import("./Application/Cart"));
+// const Admin=lazy(()=> import("./Application/Admin"));
+
+// const App=()=>{
+//   const [page,setPage]=useState("home");
+//   return(
+//     <>
+//     <h1>My Application</h1>
+//     <button onClick={()=>setPage("Home")}>Home</button>
+//     <button onClick={()=>setPage("Cart")}>Cart</button>
+//     <button onClick={()=>setPage("Admin")}>Admin</button>
+//     <Suspense fallback={<h1>Loading...</h1>}>
+//     {page==="Home" && <Home/>}
+//     {page==="Cart" && <Cart/>}
+//     {page==="Admin" && <Admin/>}
+//     </Suspense>
+//     </>
+//   )
+// }
+// export default App;
+import {Countercontext} from './Countercontext'
+import Showcounter from "./Showcounter";
+const App=()=>{
+  const[count ,setcount]=useState(0);
+  function inc(){
+    setcount(count+1);
+  }
+return(
+  <>
+  <Countercontext.Provider value={{count,inc}}>
+    <Showcounter></Showcounter>
+  <InfiniteScrolling2/>
+  </Countercontext.Provider>
+  
+  </>
+)
 }
 export default App;
